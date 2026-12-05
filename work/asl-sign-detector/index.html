@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASL Sign Detector — Sabrina Huang</title>
+<meta name="description" content="Reading the ASL alphabet in real time with nothing but a webcam.">
+<meta property="og:title" content="ASL Sign Detector — Sabrina Huang">
+<meta property="og:description" content="Reading the ASL alphabet in real time with nothing but a webcam.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FCFCFA">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&amp;family=EB+Garamond:ital@0;1&amp;family=IBM+Plex+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}a{color:inherit;text-decoration:none}
+.cap{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em}
+.wk{transition:opacity .5s}.wk:hover{opacity:.55}
+.fade{transition:opacity 1s cubic-bezier(.22,1,.36,1)}
+
+.k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;color:#9C9A94}
+.lead{margin:0;font-size:22px;font-weight:300;letter-spacing:-0.015em;line-height:1.3}
+.p{margin:0;font-family:"EB Garamond",serif;font-size:18px;line-height:1.55;color:#4F4D49}
+.fc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;font-size:12px;color:#75736E}
+.fc span:last-child{font-family:"EB Garamond",serif;font-size:15px}
+.nm{font-family:"EB Garamond",serif;font-style:italic}
+.nb{all:unset;cursor:pointer;color:#75736E}.nb:hover{color:#1A1A19}
+.tb{all:unset;cursor:pointer;box-sizing:border-box}.wt:hover{color:#FFFFFF !important}
+@keyframes pg{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.g{font-family:'EB Garamond',serif;font-style:italic}
+.lk{color:#3434E5;transition:opacity .5s}.lk:hover{opacity:.6}
+.gl{font-size:11px}
+.lst{display:flex;flex-direction:column;gap:3px;font-family:'EB Garamond',serif;font-size:17px;color:#75736E}
+.lst .h{font-family:'Inter Tight',sans-serif;font-size:14px;color:#1A1A19;margin-bottom:4px}
+.lst i{font-family:'Inter Tight',sans-serif;font-style:normal;font-size:11px;color:#B0ADA6;margin-left:4px}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: 'Inter Tight', sans-serif; font-size: 13px; line-height: 1.5; color: #1A1A19; background: #FCFCFA">
+<nav aria-label="Site" style="position: relative; z-index: 50; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 12px; padding: 16px 24px; color: #1A1A19">
+<a href="../../">Sabrina Huang</a><a href="../../#work" style="opacity: .7">Work</a><a href="../../#top" style="opacity: .7">Play</a><a href="../../#information" style="opacity: .7">Information</a><span style="opacity: .7">NYC {{time}}</span>
+</nav>
+<div style="display: flex; align-items: stretch"><aside style="flex: 0 0 272px; position: relative; padding: 24px 0 0 24px; box-sizing: border-box"><div style="position: sticky; top: 24px; background: #3434E5; border-radius: 22px; padding: 26px 28px 30px; box-sizing: border-box; color: #FFFFFF; display: flex; flex-direction: column; gap: 40px">
+<a href="../../" style="color: rgba(255,255,255,.7); font-size: 13px">← Field notes</a>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 26px; line-height: 1.1">ASL Sign Detector</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="tb wt" onClick="{{go}}" data-i="{{t.i}}" style="display: flex; align-items: center; gap: 8px; width: 100%; color: {{t.wc}}; font-size: 15px; transition: color .35s"><span>{{t.name}}</span><span style="font-size: 10px; opacity: {{t.star}}; transition: opacity .35s">✦</span></button></sc-for>
+</div></div>
+</div></aside><main id="main" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 96px; padding: 40px 48px 0 24px"><header style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+<h1 style="margin: 0; font-size: 38px; font-weight: 300; letter-spacing: -0.025em; line-height: 1.18">Teaching a browser to read the <span class="nm" style="font-size: 43px">ASL</span> alphabet, in real time, with nothing but a webcam. <span style="color: #3434E5; font-size: 22px; vertical-align: .3em">✦</span></h1>
+<p class="p" style="font-size: 19px; color: #6E6C67; max-width: 640px">A computer-vision side project. MediaPipe Hands tracks 21 landmarks on your hand, and a classifier I wrote turns finger ratios and joint angles into letters — at 35 to 48 frames per second, entirely in the browser. I built the detection logic and designed the interface.</p>
+</header>
+<div style="max-width: 980px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 18px 0; border-top: 1px solid #E6E4DF; border-bottom: 1px solid #E6E4DF">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #75736E">Disciplines</span><span>Computer Vision<br>Frontend<br>Interface Design</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #75736E">Built with</span><span>MediaPipe Hands<br>JavaScript, Canvas</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #75736E">Timeline</span><span>[2 weeks, 2025]</span></div>
+</div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="position: relative; height: 680px; border-radius: 18px; background: #C9D3E6; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="../../assets/img/blue-mountains.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="../../assets/img/asl-sign-a.jpg" alt="ASL Sign Detector recognizing A at 100% confidence" style="position: relative; width: 62%; border-radius: 12px; box-shadow: 0 30px 60px -30px rgba(20,30,50,.6)"></div><figcaption class="fc"><span>Above</span><span>Signing “A”: hand tracked, letter recognized at 100% confidence.</span></figcaption></figure><div id="overview" class="sec" style="display: {{d0}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">01 · OVERVIEW</span></div>
+<div style="max-width: 980px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px"><p class="lead">Most sign-recognition demos need a GPU, a dataset and a week of training. I wanted to see how far plain geometry could go.</p><div style="display: flex; flex-direction: column; gap: 16px"><p class="p">Instead of training a model, I looked at what actually makes each letter different. A fist with the thumb at the side is “A”. A flat palm with the thumb tucked is “B”. Those are measurable.</p><p class="p">So the detector reads landmark positions straight from MediaPipe and scores each letter with a small set of hand-written rules. No training data, no server, nothing leaves your machine.</p></div></div>
+<div style="max-width: 980px; width: 100%; margin: 0 auto; box-sizing: border-box; display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 30px 34px; border-radius: 16px; background: #F6F5F2">
+<span class="k">FIELD NOTE <span style="color: #3434E5">✦</span></span>
+<span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 26px; line-height: 1.35">Rules you can read beat a black box you can’t explain, at first.</span></div></div>
+<div id="how" class="sec" style="display: {{d1}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">02 · HOW IT WORKS</span></div>
+<section style="display: flex; flex-direction: column; gap: 40px">
+<div style="max-width: 980px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px"><p class="lead">Every frame, the hand becomes a handful of numbers.</p><div style="display: flex; flex-direction: column; gap: 16px"><p class="p">For each finger I compute an extension ratio — how far the tip is from the wrist compared to the knuckle — plus the bend at each joint. Curled fingers score low; straight ones score high.</p><p class="p">Each letter is a pattern over those numbers. The classifier compares the live pattern against every supported sign and reports a match score for all of them, not just the winner, which made it far easier to debug.</p></div></div>
+<div style="max-width: 980px; width: 100%; margin: 0 auto; padding: 28px; border-radius: 18px; background: #0B0F14; color: #9FE6F4; font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; line-height: 1.9">idxR: 0.811 · midR: 0.652 · ringR: 0.635 · pinkyR: 0.755 · thumbR: 1.823<br>dipBend: 0.138 (idx 168° mid 169° ring 168° pinky 169°)<br><span style="color: #FFFFFF">→ A 100% · L 80% · Y 80% · ILY 60% · C 9% · B 0%</span></div>
+</section></div>
+<div id="interface" class="sec" style="display: {{d2}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">03 · INTERFACE</span></div>
+<section style="display: flex; flex-direction: column; gap: 40px">
+<div style="max-width: 980px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px"><p class="lead">The interface shows its work.</p><div style="display: flex; flex-direction: column; gap: 16px"><p class="p">A big predicted letter and a confidence bar answer the obvious question. Underneath, live match scores for every sign show why — so when it guesses wrong, you can see exactly which rule tripped.</p><p class="p">Small status chips (frame rate, “hand tracked”) make it obvious when the problem is lighting rather than logic.</p></div></div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="position: relative; height: 620px; border-radius: 18px; background: #C9D3E6; display: flex; align-items: center; justify-content: center; overflow: hidden"><img src="../../assets/img/blue-mountains.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover"><img src="../../assets/img/asl-sign-b.jpg" alt="ASL Sign Detector recognizing B" style="position: relative; width: 62%; border-radius: 12px; box-shadow: 0 30px 60px -30px rgba(20,30,50,.6)"></div><figcaption class="fc"><span>Above</span><span>Signing “B”: flat palm, thumb tucked, 83% confidence.</span></figcaption></figure>
+</section></div>
+<div id="signs" class="sec" style="display: {{d3}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">04 · SIGNS</span></div>
+<section style="max-width: 980px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+<p class="lead">Six signs so far, each defined by its shape.</p>
+<div style="border-top: 1px solid #E6E4DF"><div style="display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #E6E4DF"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #3434E5">A</span><span>fist, thumb at side</span></div><div style="display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #E6E4DF"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #3434E5">B</span><span>flat palm, thumb tucked</span></div><div style="display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #E6E4DF"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #3434E5">C</span><span>curved claw</span></div><div style="display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #E6E4DF"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #3434E5">L</span><span>thumb + index at a right angle</span></div><div style="display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #E6E4DF"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #3434E5">Y</span><span>thumb + pinky out</span></div><div style="display: grid; grid-template-columns: 48px minmax(0,1fr); gap: 12px; padding: 12px 0; border-bottom: 1px solid #E6E4DF"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 12px; letter-spacing: .04em; color: #3434E5">ILY</span><span>thumb, index + pinky</span></div></div>
+</section></div>
+<div id="conclusion" class="sec" style="display: {{d4}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">05 · CONCLUSION</span></div>
+<section style="max-width: 980px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px"><p class="lead">Heuristics got surprisingly far — and showed me exactly where they stop.</p><p class="p">Static letters with distinct shapes work well. Letters that differ by small thumb positions, or that need motion like J and Z, are where a learned model would earn its keep. That's the next version. A few things I learned:</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #E6E4DF; padding-top: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span>Start with the simplest model.</span><span class="p" style="font-size: 16px">Rules you can read beat a black box you can't explain — at first.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span>Show every score.</span><span class="p" style="font-size: 16px">Exposing the runner-up made tuning ten times faster.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span>Lighting is a feature.</span><span class="p" style="font-size: 16px">Half of “accuracy” was helping people know when the camera can't see.</span></div>
+</div>
+<p class="p">Thanks for reading!</p>
+</section></div><div style="max-width: 980px; width: 100%; margin: 0 auto"><footer style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 24px; border-top: 1px solid #E6E4DF">
+<a href="../../" style="color: #75736E">← Field notes</a>
+<a href="../../work/warner-music/" style="display: flex; flex-direction: column; align-items: flex-end"><span style="color: #75736E">Next project</span><span><span class="nm" style="font-size: 15px">Warner Music</span>—Contract work. Password protected. <span style="color: #3434E5">✦</span></span></a>
+</footer></div></main></div>
+<div style="padding: 120px 24px 24px"><div style="height: 1px; background: #E6E4DF"></div>
+<div style="position: relative; margin-top: 60px; display: grid; grid-template-columns: 340px 1fr 1fr 220px; column-gap: 40px; font-size: 15px; line-height: 1.5; color: #1A1A19">
+<span class="g" id="information" style="color: #9C9A94; font-size: 16px">Information</span>
+<div class="lst">
+<span class="h">Experience</span>
+<span>Warner Music, Contract Designer <i>25</i></span>
+<span>[Company], [Role] <i>24–25</i></span>
+<span>[Company], [Role] <i>24</i></span>
+<span>[Company], [Role] <i>23</i></span>
+<span>[School], [Degree] <i>[year]</i></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div class="lst">
+<span class="h">Selected work</span>
+<span>Cleris <i>product</i></span>
+<span>Sensair <i>hardware + app</i></span>
+<span>ASL Sign Detector <i>computer vision</i></span>
+<span>Warner Music <i>protected</i></span>
+</div>
+<div class="lst">
+<span class="h">Elsewhere</span>
+<span>Central Park <i>6.1 mi loops</i></span>
+<span>Cantonese <i>in progress</i></span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a class="lk" href="#">Email <span class="gl">✦</span></a>
+<a class="lk" href="#">Resume <span class="gl">↗</span></a>
+<a class="lk" href="#">LinkedIn <span class="gl">↗</span></a>
+<a class="lk" href="#">GitHub <span class="gl">↗</span></a>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 120px; font-size: 13px; color: #9C9A94"><span>© 2026 Sabrina Huang</span><span>New York, NY · {{time}}</span></div></div>
+</div>
+</template>
+<script src="../../js/dc-lite.js"></script>
+
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, a: 0, prog: 0 }; this.ids = ['overview', 'how', 'interface', 'signs', 'conclusion']; }
+  componentDidMount() {
+    this.tt = setInterval(() => this.setState({ t: Date.now() }), 30000);
+    this.sc = () => { try { let a = 0; this.ids.forEach((id, i) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) a = i; }); const d = document.documentElement, pr = d.scrollTop / Math.max(1, d.scrollHeight - window.innerHeight); if ('scroll' !== 'pages' && (a !== this.state.a || Math.abs(pr - this.state.prog) > 0.004)) this.setState({ a, prog: pr }); } catch (e) {} };
+    try { window.addEventListener('scroll', this.sc, { passive: true }); } catch (e) {}
+  }
+  componentWillUnmount() { clearInterval(this.tt); try { window.removeEventListener('scroll', this.sc); } catch (e) {} }
+
+  three() { return import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); }
+  canvasEl(id, cb, n) { const el = document.getElementById(id); if (el) cb(el); else if ((n || 0) < 60) this.to = setTimeout(() => this.canvasEl(id, cb, (n || 0) + 1), 100); }
+  env(T, r) {
+    const pm = new T.PMREMGenerator(r), s = new T.Scene();
+    s.add(new T.Mesh(new T.BoxGeometry(12, 12, 12), new T.MeshBasicMaterial({ color: 0x9a9ca6, side: T.BackSide })));
+    const P = (rgb, k, x, y, z, w, h) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(rgb[0] * k, rgb[1] * k, rgb[2] * k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+    P([1, 1, 1], 8, 0, 5.5, 0, 6, 6); P([1, .5, .78], 6, -5.5, 1, 1, 3, 6); P([.45, .55, 1], 6, 5.5, 1, -1, 3, 6); P([1, .88, .45], 4, 0, 0, 5.5, 5, 2.5); P([.5, 1, .78], 4, 0, -1, -5.5, 5, 2.5); P([.7, .6, 1], 3, -3, -4, 3, 4, 2);
+    try { const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 256, 256); gr.addColorStop(0, '#ffc6e4'); gr.addColorStop(0.35, '#d6c8ff'); gr.addColorStop(0.65, '#b9d4ff'); gr.addColorStop(1, '#c4f5e2'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const m = new T.MeshBasicMaterial({ map: t, side: T.DoubleSide }); m.color.setScalar(2.2); const pl = new T.Mesh(new T.PlaneGeometry(11, 11), m); pl.position.set(0, 0, 5.8); pl.lookAt(0, 0, 0); s.add(pl); } catch (e) {}
+    const tex = pm.fromScene(s, 0.035).texture; pm.dispose(); return tex;
+  }
+  starShape(T, sc) {
+    const s = new T.Shape(), f = (x, y) => [(x - 12) * sc, -(y - 12) * sc];
+    s.moveTo(...f(12, 0)); s.bezierCurveTo(...f(13, 8), ...f(16, 11), ...f(24, 12)); s.bezierCurveTo(...f(16, 13), ...f(13, 16), ...f(12, 24)); s.bezierCurveTo(...f(11, 16), ...f(8, 13), ...f(0, 12)); s.bezierCurveTo(...f(8, 11), ...f(11, 8), ...f(12, 0));
+    return s;
+  }
+
+  puffy(T, shape, h) {
+    const pts = shape.getPoints(160).map((p) => [Math.atan2(p.y, p.x), Math.hypot(p.x, p.y)]).sort((a, b) => a[0] - b[0]);
+    const R = (a) => { let i = 0; while (i < pts.length - 1 && pts[i + 1][0] < a) i++; const p0 = pts[i], p1 = pts[(i + 1) % pts.length]; let a1 = p1[0]; if (a1 < p0[0]) a1 += Math.PI * 2; const f = (a1 - p0[0]) > 1e-6 ? (a - p0[0]) / (a1 - p0[0]) : 0; return p0[1] + (p1[1] - p0[1]) * Math.max(0, Math.min(1, f)); };
+    const NA = 256, NR = 36, pos = [], idx = [];
+    [1, -1].forEach((side, si) => {
+      const base = si * (NA + 1) * (NR + 1);
+      for (let i = 0; i <= NA; i++) { const a = -Math.PI + 2 * Math.PI * i / NA, rr = R(a); for (let j = 0; j <= NR; j++) { const t = Math.sin((j / NR) * Math.PI / 2), r = rr * t; pos.push(Math.cos(a) * r, Math.sin(a) * r, side * h * Math.sqrt(Math.max(0, 1 - t * t))); } }
+      for (let i = 0; i < NA; i++) for (let j = 0; j < NR; j++) { const a0 = base + i * (NR + 1) + j, b0 = base + (i + 1) * (NR + 1) + j; if (side > 0) idx.push(a0, b0, a0 + 1, b0, b0 + 1, a0 + 1); else idx.push(a0, a0 + 1, b0, b0, a0 + 1, b0 + 1); }
+    });
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  }
+  _cwu() { this.dead = true; clearTimeout(this.to); cancelAnimationFrame(this.raf); clearInterval(this.t); try { this.r && this.r.dispose(); } catch (e) {} try { window.removeEventListener('keydown', this.kd); window.removeEventListener('keyup', this.ku); } catch (e) {} }
+  nyTime() { try { return new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+
+  renderVals() {
+    const S = [
+      ['../../assets/img/cleris-homepage.webp', 'Homepage, final.'],
+      ['../../assets/img/cleris-course-landing.webp', 'Course landing, with the four answers up front.'],
+      ['../../assets/img/cleris-course-modules.webp', 'Module list with lesson lengths.'],
+      ['../../assets/img/cleris-cold-email-template.webp', 'Resource download page.']
+    ];
+    const i = this.state.i, N = S.length, a = this.state.a, NM = ['Overview', 'How it works', 'Interface', 'Signs', 'Conclusion'], C = ['#A9BCE2', '#EBC3D3', '#CFE0CC', '#E8DFD0', '#C2C4F2', '#F0D8A8', '#1A1A19'], NS = NM.length;
+    const v = { time: this.nyTime(), slide: { src: S[i][0], alt: S[i][1] }, n: i + 1, total: N, prev: () => this.setState({ i: (i + N - 1) % N }), next: () => this.setState({ i: (i + 1) % N }) };
+    const go = (k) => { this.setState({ a: k }); if ('scroll' !== 'pages') { try { const el = document.getElementById(this.ids[k]); el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } };
+    v.go = (e) => go(+e.currentTarget.getAttribute('data-i'));
+    v.pgPrev = () => go(Math.max(0, a - 1)); v.pgNext = () => go(Math.min(NS - 1, a + 1));
+    v.cur = a + 1; v.nsec = NS; v.curName = NM[a]; v.nextName = a < NS - 1 ? NM[a + 1] : 'Back to the start'; v.prevO = a > 0 ? 1 : 0.3;
+    v.prog = ('scroll' === 'pages' ? (a + 1) / NS * 100 : Math.max(this.state.prog * 100, (a + 1) / NS * 100 * (this.state.prog ? 0 : 1) + 0)).toFixed(1);
+    v.progH = (a / Math.max(1, NS - 1) * 100).toFixed(1);
+    for (let k = 0; k < NS; k++) v['d' + k] = 'scroll' === 'pages' ? (k === a ? 'flex' : 'none') : 'flex';
+    v.tabs = NM.map((nm, k) => { const on = k === a; return {
+      i: k, name: nm, num: String(k + 1).padStart(2, '0'), col: C[k], ink: k === NS - 1 ? '#FFFFFF' : '#1A1A19',
+      x: on ? -16 : 0, w: on ? 70 : 54, sh: on ? '0 10px 24px -12px rgba(26,26,25,.35)' : 'none',
+      c: on ? '#1A1A19' : '#9C9A94', wc: on ? '#FFFFFF' : 'rgba(255,255,255,.6)', star: on ? 1 : 0, ul: on ? 1 : 0,
+      bg: on ? '#F6F5F2' : '#FCFCFA', lift: on ? -6 : 0, bd: on ? 'transparent' : '#E6E4DF', dot: C[k]
+    }; });
+    return v;
+  }
+}
+DCLite.mount(Component, '#app', '#tpl');
+</script>
+</body>
+</html>
