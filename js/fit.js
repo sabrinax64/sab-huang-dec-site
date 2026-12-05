@@ -12,7 +12,8 @@
 
   function fit() {
     var w = document.documentElement.clientWidth;
-    var s = Math.min(1, w / STAGE_W);
+    // phones get the one-column layout from css/site.css instead
+    var s = w <= 760 ? 1 : Math.min(1, w / STAGE_W);
     var app = document.getElementById('app');
     var page = app && app.firstElementChild;
     var h = page ? page.offsetHeight : 0;
