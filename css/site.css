@@ -25,3 +25,8 @@ img, video { max-width: 100%; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
 }
+
+/* Homepage stage: designed at 1440px, scaled to fit smaller windows (js/fit.js) */
+.home { overflow-x: hidden; }
+#stage-wrap { position: relative; overflow: hidden; }
+#stage { width: 1440px; margin: 0 auto; transform-origin: 0 0; }
