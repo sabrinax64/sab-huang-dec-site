@@ -99,7 +99,9 @@
   };
 
   function takeTemplate(node) {
-    const frag = document.createDocumentFragment();
+    // keep the fragment in the template's inert document, so an
+    // <img src="{{hole}}"> inside sc-for / sc-if never loads the raw hole
+    const frag = node.ownerDocument.createDocumentFragment();
     while (node.firstChild) frag.appendChild(node.firstChild);
     const anchor = document.createComment(node.tagName.toLowerCase());
     node.parentNode.replaceChild(anchor, node);
