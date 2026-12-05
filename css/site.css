@@ -1,0 +1,27 @@
+/* Shared by every page. Page-specific styles live in each page's <head>. */
+
+:root {
+  --paper: #FCFCFA;
+  --ink: #1A1A19;
+  --muted: #75736E;
+  --line: #E6E4DF;
+  --blue: #3434E5;
+}
+
+html { background: var(--paper); }
+body { margin: 0; background: var(--paper); color: var(--ink); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+img, video { max-width: 100%; }
+
+:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 4px; }
+
+.skip {
+  position: absolute; left: 12px; top: -48px; z-index: 100;
+  padding: 8px 12px; border-radius: 8px; background: var(--ink); color: #FFFFFF;
+  font: 14px 'Inter Tight', sans-serif; transition: top .2s;
+}
+.skip:focus { top: 12px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
