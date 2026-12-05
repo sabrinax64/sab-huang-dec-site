@@ -427,5 +427,21 @@ class Component extends DCLogic {
 }
 DCLite.mount(Component, '#app', '#tpl');
 </script>
+<script>
+  // Keyboard and screen-reader access for the notebook: Enter or Space turns the page.
+  (function () {
+    var nb = document.querySelector('#app [style*="width: 840px"]');
+    if (!nb) return;
+    nb.setAttribute('role', 'button');
+    nb.setAttribute('tabindex', '0');
+    nb.setAttribute('aria-label', 'Field notes notebook. Press to open it, press again to turn the page.');
+    nb.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      e.stopPropagation();
+      nb.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    });
+  })();
+</script>
 </body>
 </html>
