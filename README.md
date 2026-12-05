@@ -66,7 +66,7 @@ deployment → Source: GitHub Actions**.
 
 These are marked in the copy with square brackets:
 
-- `[current project]`, `[company]` and `[song]` on the homepage
+- `[current project]` and `[company]` on the homepage
 - `[Your role]` on the Project Cleris card
 - `[Teammates]` on Sensair
 - Timelines on Cleris, Sensair and ASL
