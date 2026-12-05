@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Off the loop — Sabrina Huang</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&amp;family=EB+Garamond:ital@0;1&amp;family=IBM+Plex+Mono&amp;display=swap" rel="stylesheet">
+<style>
+  html, body { margin: 0; height: 100%; background: #FCFCFA; color: #1A1A19; font-family: 'Inter Tight', sans-serif; }
+  main { min-height: 100%; box-sizing: border-box; padding: 24px; display: flex; flex-direction: column; justify-content: center; gap: 18px; max-width: 560px; margin: 0 auto; }
+  .k { font-family: 'IBM Plex Mono', monospace; font-size: 11px; letter-spacing: .08em; color: #9C9A94; }
+  h1 { margin: 0; font-family: 'EB Garamond', serif; font-style: italic; font-weight: 400; font-size: 44px; line-height: 1.1; }
+  p { margin: 0; font-family: 'EB Garamond', serif; font-size: 20px; line-height: 1.5; color: #5E5B55; }
+  a { color: #3434E5; text-decoration: none; font-size: 15px; }
+  a:hover { opacity: .6; }
+</style>
+</head>
+<body>
+<main>
+  <span class="k">404 · OFF THE LOOP</span>
+  <h1>This page took a wrong turn.</h1>
+  <p>Nothing lives here. The notebook, the work and the rest are back at the start.</p>
+  <a id="home" href="/">← Back to Field notes ✦</a>
+</main>
+<script>
+  // On GitHub Pages project sites the site lives under /<repo>/, not /.
+  (function () {
+    var host = location.hostname, parts = location.pathname.split('/').filter(Boolean);
+    if (/\.github\.io$/.test(host) && parts.length) document.getElementById('home').href = '/' + parts[0] + '/';
+  })();
+</script>
+</body>
+</html>
