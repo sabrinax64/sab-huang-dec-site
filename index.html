@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sabrina Huang — Field notes</title>
+<meta name="description" content="Product, dev and design in New York. A notebook of morning loops around Central Park, and the work.">
+<meta property="og:title" content="Sabrina Huang — Field notes">
+<meta property="og:description" content="Product, dev and design in New York. A notebook of morning loops around Central Park, and the work.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FCFCFA">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&amp;family=EB+Garamond:ital@0;1&amp;family=IBM+Plex+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}a{color:#1A1A19;text-decoration:none}
+.chev{all:unset;cursor:pointer;position:absolute;top:470px;width:44px;height:80px;display:flex;align-items:center;justify-content:center;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.chev:hover{transform:scale(1.12)}
+.chev path{stroke:#1A1A19;transition:stroke .5s}
+.chev:hover path{stroke:#3434E5}
+.bell{all:unset;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid #E6E4DF;background:#FFFFFF;font-size:12px;transition:border-color .5s}
+.bell:hover{border-color:#3434E5}
+.ink path{fill:none;stroke:#3434E5;stroke-linecap:round;stroke-linejoin:round}
+.cap{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;color:#6E6C67}
+.hand{font-family:'Inter Tight',sans-serif;font-style:normal;color:#75736E}
+.g{font-family:'EB Garamond',serif;font-style:italic}
+.lk{color:#3434E5;transition:opacity .5s}.lk:hover{opacity:.6}
+.gl{font-size:11px}
+.lst{display:flex;flex-direction:column;gap:3px;font-family:'EB Garamond',serif;font-size:17px;color:#75736E}
+.lst .h{font-family:'Inter Tight',sans-serif;font-size:14px;color:#1A1A19;margin-bottom:4px}
+.lst i{font-family:'Inter Tight',sans-serif;font-style:normal;font-size:11px;color:#B0ADA6;margin-left:4px}
+.card{all:unset;display:flex;flex-direction:column;gap:12px;cursor:pointer;transition:transform .7s cubic-bezier(.22,1,.36,1)}
+.card:hover{transform:scale(1.012)}
+.card:focus-visible{outline:1px solid #1A1A19;outline-offset:6px;border-radius:18px}
+.ql{position:absolute;right:16px;bottom:16px;padding:7px 12px;border-radius:999px;background:rgba(252,252,250,.92);font-size:12px;opacity:0;transform:translateY(6px);transition:all .4s cubic-bezier(.22,1,.36,1)}
+.card:hover .ql{opacity:1;transform:none}
+@keyframes fl{0%,100%{transform:translateY(0) rotate(var(--r,0deg))}50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+.fl{animation:fl 7s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes pulse{50%{opacity:.35}}
+.dots circle{animation:pulse 2.4s ease-in-out infinite}
+@keyframes sheen{0%,100%{opacity:.55}50%{opacity:.9}}
+.nm{font-family:"EB Garamond",serif;font-style:italic;font-size:15px}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+.lift{transition:transform .8s cubic-bezier(.22,1,.36,1)}.card:hover .lift{transform:translateY(-14px) rotate(-6deg)}
+.ul{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:background-size .35s cubic-bezier(.22,1,.36,1)}.ul:hover{background-size:100% 1px}
+.x{all:unset;cursor:pointer;width:36px;height:36px;border-radius:50%;border:1px solid #E6E4DF;display:flex;align-items:center;justify-content:center}
+.u{color:inherit;font-style:italic;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .4s}.u:hover{color:#3434E5}.num{font-family:'IBM Plex Mono',monospace;font-size:11px;color:#9C9A94;margin-right:12px;vertical-align:2px}</style>
+</head>
+<body class="home">
+<div id="stage-wrap"><div id="stage"><div id="app"></div></div></div>
+<template id="tpl">
+<div onPointerMove="{{move}}" onPointerUp="{{release}}" onPointerLeave="{{release}}" style="position: relative; width: 1440px; height: 3640px; overflow: hidden; background: #FCFCFA; font-family: 'Inter Tight', sans-serif; font-size: 13px; color: #1A1A19; user-select: none">
+
+<svg width="0" height="0" style="position: absolute" aria-hidden="true"><defs><filter id="sk-ink" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="7"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="2.6"></feDisplacementMap></filter></defs></svg>
+
+<nav aria-label="Site" style="position: relative; z-index: 5; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 12px; padding: 16px 24px">
+<a href="./">Sabrina Huang</a><a href="./#work" style="color: #5E5B55">Work</a><a href="./#top" style="color: #5E5B55">Play</a><a href="./#information" style="color: #5E5B55">Information</a><span style="color: #5E5B55">NYC {{time}}</span>
+</nav>
+
+<div style="position: absolute; left: 24px; top: 110px; width: 330px; display: flex; flex-direction: column; gap: 16px; z-index: 5; color: #1A1A19; pointer-events: none">
+<span style="font-size: 26px; letter-spacing: -0.015em">Sabrina Huang</span>
+<span style="color: #5E5B55; font-size: 15px; line-height: 1.5">Product, dev and design in New York. I keep a notebook of my morning loop around Central Park. Tap it to open, tap again to turn the page.</span>
+</div>
+
+
+
+
+
+<div onPointerDown="{{press}}" style="position: absolute; left: 470px; top: 190px; width: 840px; height: 560px; cursor: {{cursor}}; transform: perspective(1900px) translateX({{shiftX}}px) rotateX({{tx}}deg) rotateY({{ty}}deg) rotateZ(-1.4deg); transform-origin: 50% 60%">
+<div style="position: absolute; top: 10px; bottom: -12px; right: -6px; left: {{underL}}px; border-radius: 10px; background: #E4E2DD; box-shadow: 0 40px 70px -40px rgba(26,26,25,.3)"></div>
+<div style="position: absolute; top: 6px; bottom: -8px; right: -4px; left: {{underL}}px; border-radius: 10px; background: #E9E7E2"></div>
+<div style="position: absolute; top: 3px; bottom: -4px; right: -2px; left: {{underL}}px; border-radius: 10px; background: #EFEEEA"></div>
+
+<div style="position: absolute; left: 0; top: 0; width: 420px; height: 560px; border-radius: 16px 3px 3px 16px; background: linear-gradient(90deg, #F4F3F0 0%, #F4F3F0 82%, #ECEAE5 100%); overflow: hidden; opacity: {{leftO}}">
+<svg viewBox="-220 -420 440 840" width="210" height="401" aria-hidden="true" style="position: absolute; left: 34px; top: 80px; overflow: visible">
+<g fill="none" stroke="#54658A" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-170" y="-400" width="340" height="800" rx="22" stroke-width="2"></rect>
+<path d="{{mapD}}" stroke-width="1.3"></path>
+<path d="{{leadD}}" stroke-width="1" stroke-dasharray="2 5" opacity=".55"></path>
+<path d="{{loopD}}" stroke-width="2" stroke-dasharray="1 7" opacity=".85"></path>
+<path d="{{doneD}}" stroke-width="3.4"></path>
+<path d="{{dotD}}" stroke-width="2" fill="#F4F3F0"></path>
+<g transform="translate({{bx}} {{by}}) rotate({{tilt}}) scale({{face}} 1) scale(1.5)" stroke-width="1.8" stroke="#3434E5">
+<circle cx="0" cy="-12" r="27" fill="#F4F3F0" stroke="none"></circle>
+<circle cx="-14" cy="-4" r="10"></circle><circle cx="14" cy="-4" r="10"></circle>
+<path d="{{spokes}}" stroke-width="1.2"></path>
+<path d="M-14 -4 L-4 -18 L10 -18 L14 -4 M-4 -18 L0 -4 L10 -18 M-14 -4 L0 -4 M-7 -23 H0 M10 -18 L8 -25 H14"></path>
+</g>
+</g>
+</svg>
+<sc-for list="{{labels}}" as="l" hint-placeholder-count="5">
+<span class="hand" style="position: absolute; left: 244px; top: {{l.y}}px; font-size: 12px; color: {{l.c}}; white-space: nowrap">{{l.name}}</span>
+</sc-for>
+<span style="position: absolute; left: 32px; top: 30px; font-size: 13px; color: #1A1A19"><span class="nm">Central Park</span>—the loop, 6.1 mi</span>
+<span style="position: absolute; left: 32px; bottom: 28px; font-size: 12px; color: #75736E">{{miles}} of 6.1 mi</span>
+</div>
+
+<div style="position: absolute; left: 420px; top: 0; width: 420px; height: 560px; border-radius: 3px 16px 16px 3px; background: linear-gradient(270deg, #F4F3F0 0%, #F4F3F0 82%, #ECEAE5 100%); overflow: hidden">
+<span style="position: absolute; right: 32px; top: 30px; font-size: 12px; color: #75736E">{{dm}}.{{dd}}.{{dy}}</span>
+<div style="position: absolute; left: 32px; top: 64px; right: 32px; height: 330px; border-radius: 12px; background: {{pBg}}; overflow: hidden; opacity: {{noteO}}"><sc-if value="{{pHasImg}}" hint-placeholder-val="{{false}}"><img src="{{pSrc}}" alt="" style="width: 100%; height: 100%; object-fit: cover"></sc-if></div>
+<div style="position: absolute; left: 32px; right: 32px; top: 410px; display: flex; flex-direction: column; gap: 2px; font-size: 13px; line-height: 1.5; color: #1A1A19">
+<span><span class="nm">{{stopTitle}}</span>—<span style="opacity: {{noteO}}">{{note}}</span></span>
+<span style="color: #75736E">Mile {{stopMile}} · {{entryTime}}</span>
+</div>
+</div>
+
+<div style="position: absolute; left: 404px; top: 0; width: 32px; height: 560px; background: linear-gradient(90deg, rgba(26,26,25,0), rgba(26,26,25,.10) 45%, rgba(26,26,25,.04) 55%, rgba(26,26,25,0)); pointer-events: none"></div>
+
+<div style="position: absolute; left: 420px; top: 0; width: 420px; height: 560px; transform-origin: 0 50%; transform: perspective(1500px) rotateY({{flipDeg}}deg); background: linear-gradient(270deg, #FBF9F4 70%, #E9E4D9 100%); border-radius: 3px 16px 16px 3px; opacity: {{flipO}}; pointer-events: none; box-shadow: 0 10px 30px -18px rgba(26,26,25,.4)"></div>
+<div style="position: absolute; left: 420px; top: 0; width: 420px; height: 560px; transform-origin: 0 50%; transform: perspective(1600px) rotateY({{coverDeg}}deg); opacity: {{coverO}}; pointer-events: none">
+<sc-if value="{{coverFront}}" hint-placeholder-val="{{true}}">
+<div style="position: absolute; inset: 0; border-radius: 3px 16px 16px 3px; background: radial-gradient(80% 90% at 35% 25%, #E2EAF7 0%, #A9BCE2 55%, #7F9BD0 100%); overflow: hidden; box-shadow: 0 40px 70px -40px rgba(26,26,25,.35)">
+<div style="position: absolute; left: 0; top: 0; bottom: 0; width: 18px; background: linear-gradient(90deg, rgba(26,26,25,.10), rgba(26,26,25,0))"></div>
+<div style="position: absolute; left: 32px; top: 32px; width: 44px; height: 44px; box-sizing: border-box; border: 1.6px solid #FFFFFF; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-family: 'EB Garamond', serif; font-size: 19px; color: #FFFFFF">SH</div>
+<div style="position: absolute; right: 44px; top: 0; bottom: 0; width: 10px; background: rgba(255,255,255,.35)"></div>
+<div style="position: absolute; left: 32px; bottom: 30px; display: flex; flex-direction: column; font-family: 'Inter Tight', sans-serif; font-size: 13px; line-height: 1.5; color: #FFFFFF"><span><span class="nm" style="font-size: 18px">Field notes</span>—Central Park, 6.1 mi</span><span style="opacity: .8">No. 03 · {{dy}}</span></div>
+<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true" style="position: absolute; right: 74px; bottom: 34px"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#FFFFFF"></path></svg>
+</div>
+</sc-if>
+<sc-if value="{{coverBack}}" hint-placeholder-val="{{false}}">
+<div style="position: absolute; inset: 0; border-radius: 16px 3px 3px 16px; background: #E9E7E2; transform: scaleX(-1)"></div>
+</sc-if>
+</div>
+</div>
+
+
+
+
+
+
+
+<section style="position: absolute; left: 24px; right: 24px; top: 1060px; color: #1A1A19; font-family: 'EB Garamond', serif">
+<p style="margin: 0 0 16px; font-size: 26px; line-height: 1.4; max-width: 1000px">hi, i'm sabrina. i design and build products in new york, end to end, from the first sketch to the last deploy.</p>
+<p style="margin: 0; font-size: 26px; line-height: 1.4; max-width: 1000px; color: #5E5B55">most mornings start with a <a class="u" href="#">loop</a> around central park, most sundays end with <a class="u" href="#">dim sum</a>, and i'm slowly relearning <a class="u" href="#">cantonese</a>.</p>
+<div style="display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 64px; font-size: 19px">
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 14px">What i'm up to</span><span style="color: #5E5B55"><span class="num">01</span>building [current project] at <a class="u" href="#">[company]</a></span><span style="color: #5E5B55"><span class="num">02</span>riding the 6.1 mile loop, most mornings</span></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 14px">What i like to make</span><span style="color: #5E5B55"><span class="num">01</span>calm <a class="u" href="#">products</a> for busy people</span><span style="color: #5E5B55"><span class="num">02</span>small details, <a class="u" href="#">sweated</a></span></div>
+</div>
+</section>
+<div style="position: absolute; left: 24px; right: 24px; top: 1460px; height: 1px; background: #E6E4DF"></div>
+<section id="work" style="position: absolute; left: 12px; right: 12px; top: 1520px; font-size: 13px; line-height: 1.5; color: #1A1A19">
+<div class="nm" style="padding: 0 12px 12px; color: #75736E">Product</div>
+
+<div style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 72px 14px">
+
+<a class="card" href="work/project-cleris/" style="flex: 1.4 1 min(100%, 520px)">
+<div style="position: relative; height: 600px; border-radius: 16px; overflow: hidden; background: radial-gradient(70% 85% at 40% 30%, #C2C4F2 0%, #8A86DC 50%, #5A50B0 100%); display: flex; align-items: center; justify-content: center">
+<div class="fl" style="width: 50%; display: flex; flex-direction: column; align-items: center">
+<div style="width: 100%; padding: 8px 8px 10px; box-sizing: border-box; border-radius: 14px 14px 4px 4px; background: #16161A; box-shadow: 0 40px 70px -40px rgba(40,20,90,.6)">
+<video src="assets/video/cleris-site.mp4" poster="assets/img/cleris-site-poster.jpg" autoplay muted loop playsinline style="display: block; width: 100%; aspect-ratio: 1926 / 1080; object-fit: contain; border-radius: 4px; background: #FFFFFF"></video>
+</div>
+<div style="width: 118%; height: 12px; border-radius: 0 0 14px 14px; background: linear-gradient(#D9DBE2, #A9ACB6)"></div>
+</div>
+<span class="ql">Quick look</span>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 0 12px"><div style="display: flex; flex-direction: column"><span><span class="nm">Project Cleris</span>—[Your role]. Site, course and resources for 5,000+ student researchers.</span><span style="color: #75736E">Web, Brand, Motion</span></div><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#3434E5"></path></svg></div>
+</a>
+
+<a class="card" href="work/sensair/" style="flex: 1 1 min(100%, 520px)">
+<div style="position: relative; height: 440px; border-radius: 16px; overflow: hidden; background: #F2F2F2; display: flex; align-items: center; justify-content: center; gap: 8px; padding: 0 28px; box-sizing: border-box">
+<img class="fl" src="assets/img/sensair-exploded-view.jpg" alt="Sensair hardware, exploded view" style="width: 58%; mix-blend-mode: multiply">
+
+<span class="ql">Quick look</span>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 0 12px"><div style="display: flex; flex-direction: column"><span><span class="nm">Sensair</span>—Indoor air-quality monitor, from sensor array to iOS app.</span><span style="color: #75736E">Hardware, Product, iOS</span></div><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#3434E5"></path></svg></div>
+</a>
+
+<a class="card" href="work/asl-sign-detector/" style="flex: 1.4 1 min(100%, 520px)">
+<div style="position: relative; height: 600px; border-radius: 16px; overflow: hidden; background: #CFE3C8; display: flex; align-items: center; justify-content: center">
+<img src="assets/img/blue-mountains.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+<img class="fl" src="assets/img/asl-sign-a.jpg" alt="ASL Sign Detector recognizing the letter A" style="position: relative; width: 56%; border-radius: 12px; box-shadow: 0 30px 60px -30px rgba(40,30,20,.55)">
+<span class="ql">Quick look</span>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 0 12px"><div style="display: flex; flex-direction: column"><span><span class="nm">ASL Sign Detector</span>—Real-time sign recognition from hand landmarks.</span><span style="color: #75736E">ML, Computer vision</span></div><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#3434E5"></path></svg></div>
+</a>
+
+<a class="card" href="work/warner-music/" style="flex: 1 1 min(100%, 520px)">
+<div style="position: relative; height: 440px; border-radius: 16px; overflow: hidden; background: #0E0E0E; display: flex; align-items: center; justify-content: center">
+<img src="assets/img/river.jpg" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: brightness(.72)">
+<div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(10,18,12,.2), rgba(10,18,12,0))"></div>
+
+<div class="fl" style="position: relative; width: 40%; margin-right: 10%; display: grid; grid-template-columns: 2fr 1fr; gap: 10px; padding: 14px; border-radius: 12px; background: #FAFAFB; box-shadow: 0 30px 60px -40px rgba(0,0,0,.25); ">
+<div style="grid-column: span 2; display: flex; justify-content: space-between; align-items: center"><span style="width: 90px; height: 8px; border-radius: 4px; background: #DADDE6"></span><span style="width: 60px; height: 16px; border-radius: 8px; background: #4A4A52"></span></div>
+<div style="height: 130px; padding: 10px; border-radius: 10px; background: #FFFFFF; display: flex; flex-direction: column; gap: 8px; box-sizing: border-box"><span style="width: 70px; height: 12px; border-radius: 4px; background: #CFD3DD"></span><div style="flex: 1; display: flex; align-items: flex-end; gap: 4px"><span style="flex: 1; height: 30%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 42%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 36%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 55%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 48%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 62%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 58%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 70%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 52%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 66%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 74%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 92%; border-radius: 2px; background: #8F9BE8"></span><span style="flex: 1; height: 80%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 68%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 76%; border-radius: 2px; background: #D5DBF7"></span><span style="flex: 1; height: 84%; border-radius: 2px; background: #D5DBF7"></span></div></div>
+<div style="display: flex; flex-direction: column; gap: 10px"><div style="flex: 1; border-radius: 10px; background: linear-gradient(135deg, #E7D6EE, #C9D3F5)"></div><div style="height: 60px; border-radius: 10px; background: #FFFFFF; display: flex; align-items: center; justify-content: center"><span style="width: 38px; height: 38px; border-radius: 50%; border: 6px solid #C9D0F2; border-right-color: #8F9BE8; box-sizing: border-box"></span></div></div>
+<div style="grid-column: span 2; padding: 12px; border-radius: 10px; background: #FFFFFF; display: flex; flex-direction: column; gap: 9px"><div style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #D9C7E8"></span><span style="flex: 1; height: 5px; border-radius: 3px; background: #E9ECF2"></span><span style="width: 28px; height: 5px; border-radius: 3px; background: #C9D0F2"></span></div><div style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #C8D6EA"></span><span style="flex: 1; height: 5px; border-radius: 3px; background: #E9ECF2"></span><span style="width: 28px; height: 5px; border-radius: 3px; background: #C9D0F2"></span></div><div style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #E8D2C7"></span><span style="flex: 1; height: 5px; border-radius: 3px; background: #E9ECF2"></span><span style="width: 28px; height: 5px; border-radius: 3px; background: #C9D0F2"></span></div><div style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #CFE3D6"></span><span style="flex: 1; height: 5px; border-radius: 3px; background: #E9ECF2"></span><span style="width: 28px; height: 5px; border-radius: 3px; background: #C9D0F2"></span></div><div style="display: flex; align-items: center; gap: 8px"><span style="width: 18px; height: 18px; border-radius: 50%; background: #DED9EE"></span><span style="flex: 1; height: 5px; border-radius: 3px; background: #E9ECF2"></span><span style="width: 28px; height: 5px; border-radius: 3px; background: #C9D0F2"></span></div></div>
+</div>
+<div style="position: absolute; right: 14%; bottom: 22%; width: 24%; padding: 14px; border-radius: 12px; background: #FFFFFF; box-shadow: 0 30px 60px -30px rgba(0,0,0,.3);  display: flex; flex-direction: column; gap: 10px; animation: fl 8s cubic-bezier(.45,0,.55,1) -3s infinite">
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div style="padding: 8px; border-radius: 8px; background: #F5F6FA; display: flex; flex-direction: column; gap: 6px"><span style="width: 60%; height: 5px; border-radius: 3px; background: #D5D9E3"></span><span style="width: 80%; height: 10px; border-radius: 3px; background: #4A4A52"></span></div><div style="padding: 8px; border-radius: 8px; background: #F5F6FA; display: flex; flex-direction: column; gap: 6px"><span style="width: 50%; height: 5px; border-radius: 3px; background: #D5D9E3"></span><span style="width: 70%; height: 10px; border-radius: 3px; background: #4A4A52"></span></div><div style="padding: 8px; border-radius: 8px; background: #F5F6FA; display: flex; flex-direction: column; gap: 6px"><span style="width: 55%; height: 5px; border-radius: 3px; background: #D5D9E3"></span><span style="width: 60%; height: 10px; border-radius: 3px; background: #8F9BE8"></span></div></div>
+<svg viewBox="0 0 200 70" width="100%" height="56" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,58 18,50 36,54 54,40 72,44 90,30 108,34 126,22 144,26 162,14 180,18 200,8" fill="none" stroke="#8F9BE8" stroke-width="2"></polyline><polyline points="0,64 20,60 40,62 60,55 80,57 100,50 120,52 140,45 160,47 180,40 200,38" fill="none" stroke="#D5DBF7" stroke-width="2"></polyline></svg>
+</div>
+<span style="position: absolute; right: 18px; bottom: 18px; z-index: 2; display: flex; align-items: center; gap: 10px; padding: 12px 20px; border-radius: 999px; background: #FFFFFF; color: #0A0A0A; font-size: 14px; letter-spacing: .08em"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M8 2h8l6 6v8l-6 6H8l-6-6V8z"></path><path d="M12 7v6M12 16.5v.5"></path></svg>PROTECTED</span>
+</div>
+<div style="display: flex; justify-content: space-between; gap: 12px; padding: 0 12px"><div style="display: flex; flex-direction: column"><span><span class="nm">Warner Music</span>—Contract work. Password protected.</span><span style="color: #75736E">Product</span></div><svg width="12" height="12" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C13 8 16 11 24 12C16 13 13 16 12 24C11 16 8 13 0 12C8 11 11 8 12 0Z" fill="#3434E5"></path></svg></div>
+</a>
+
+</div>
+</section>
+<div style="position: absolute; left: 24px; right: 24px; top: 3000px; height: 1px; background: #E6E4DF"></div>
+<div style="position: absolute; left: 24px; right: 24px; top: 3060px; display: grid; grid-template-columns: 340px 1fr 1fr 220px; column-gap: 40px; font-size: 15px; line-height: 1.5; color: #1A1A19">
+<span class="g" id="information" style="color: #9C9A94; font-size: 16px">Information</span>
+<div class="lst">
+<span class="h">Experience</span>
+<span>Warner Music, Contract Designer <i>25</i></span>
+<span>[Company], [Role] <i>24–25</i></span>
+<span>[Company], [Role] <i>24</i></span>
+<span>[Company], [Role] <i>23</i></span>
+<span>[School], [Degree] <i>[year]</i></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div class="lst">
+<span class="h">Selected work</span>
+<span>Cleris <i>product</i></span>
+<span>Sensair <i>hardware + app</i></span>
+<span>ASL Sign Detector <i>computer vision</i></span>
+<span>Warner Music <i>protected</i></span>
+</div>
+<div class="lst">
+<span class="h">Elsewhere</span>
+<span>Central Park <i>6.1 mi loops</i></span>
+<span>Cantonese <i>in progress</i></span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a class="lk" href="#">Email <span class="gl">✦</span></a>
+<a class="lk" href="#">Resume <span class="gl">↗</span></a>
+<a class="lk" href="#">LinkedIn <span class="gl">↗</span></a>
+<a class="lk" href="#">GitHub <span class="gl">↗</span></a>
+</div>
+</div>
+<div style="position: absolute; left: 24px; right: 24px; bottom: 24px; display: flex; justify-content: space-between; font-size: 13px; color: #9C9A94">
+<span>© 2026 Sabrina Huang</span>
+<span>New York, NY · {{time}}</span>
+</div>
+</div>
+</template>
+<script src="js/dc-lite.js"></script>
+<script src="js/fit.js"></script>
+<script>
+class Component extends DCLogic {
+  constructor(p) {
+    super(p);
+    // loop, resampled to equal arc length
+    const M = 4000, a = 150, b = 370, dense = [];
+    for (let k = 0; k < M; k++) { const t = -Math.PI / 2 + (k / M) * Math.PI * 2, c = Math.cos(t), s = Math.sin(t); dense.push([a * Math.sign(c) * Math.pow(Math.abs(c), 0.35), b * Math.sign(s) * Math.pow(Math.abs(s), 0.35)]); }
+    const cum = [0]; for (let k = 1; k <= M; k++) { const p0 = dense[k - 1], p1 = dense[k % M]; cum.push(cum[k - 1] + Math.hypot(p1[0] - p0[0], p1[1] - p0[1])); }
+    const N = 400, pts = []; let j = 0;
+    for (let k = 0; k < N; k++) { const L = cum[M] * k / N; while (cum[j + 1] < L) j++; const f = (L - cum[j]) / ((cum[j + 1] - cum[j]) || 1), A = dense[j], B = dense[(j + 1) % M]; pts.push([A[0] + (B[0] - A[0]) * f, A[1] + (B[1] - A[1]) * f]); }
+    this.N = N; this.pts = pts;
+
+    let seed = 11; const rnd = () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
+    const f1 = (n) => n.toFixed(1);
+    const circ = (x, y, r) => `M${f1(x - r)} ${f1(y)} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0`;
+    const tree = (cx, cy, r) => { let d = ''; const ph = rnd() * 6; for (let k = 0; k <= 36; k++) { const t = k / 36 * Math.PI * 2, rr = r * (1 + 0.07 * Math.sin(t * 7 + ph)); d += (k ? 'L' : 'M') + f1(cx + Math.cos(t) * rr) + ' ' + f1(cy + Math.sin(t) * rr * 0.9); } return d + ` M${f1(cx)} ${f1(cy + r * 0.9)} V${f1(cy + r * 1.7)}`; };
+    const wave = (x0, x1, y, amp) => { let d = `M${x0} ${y}`; for (let x = x0; x < x1; x += 14) d += ` q7 ${-amp} 14 0`; return d; };
+    const hatch = (x0, x1, y0, y1, gap) => { let d = ''; for (let y = y0; y <= y1; y += gap) { const s = x0 + rnd() * (x1 - x0) * 0.35, e = x1 - rnd() * (x1 - x0) * 0.35; d += `M${f1(s)} ${y}H${f1(e)} `; } return d; };
+    const birds = (x, y) => `M${x} ${y} q6 -6 12 0 q6 -6 12 0 M${x + 34} ${y - 12} q4 -4 8 0 q4 -4 8 0`;
+
+    // left-page map details (blue ink)
+    let map = '';
+    map += 'M-78 -150 C-78 -186 -40 -206 0 -206 C40 -206 78 -186 78 -150 C78 -114 40 -94 0 -94 C-40 -94 -78 -114 -78 -150 Z ';
+    for (let y = -192; y <= -108; y += 10) { const hw = 78 * Math.sqrt(Math.max(0, 1 - Math.pow((y + 150) / 56, 2))) * 0.78; map += `M${f1(-hw)} ${y}H${f1(hw)} `; }
+    map += 'M-80 130 C-60 100 -10 110 20 100 C50 92 70 120 50 140 C30 160 -10 150 -30 165 C-55 180 -95 160 -80 130 Z M-50 135H0 M-20 148H30 ';
+    map += 'M40 -340 C60 -356 110 -352 112 -330 C114 -312 70 -306 50 -316 C38 -322 32 -332 40 -340 Z M60 -330H96 ';
+    [[-110, -260], [-60, -300], [-120, -40], [-40, -20], [60, -40], [100, 40], [-110, 260], [-30, 280], [60, 250], [110, 300], [-60, 40], [40, 330], [-120, 120], [110, -250]].forEach(([x, y]) => { map += circ(x, y, 9 + rnd() * 5) + ' '; });
+    this.mapD = map;
+
+    // stops: fraction of loop, sketch builders
+    const S = [
+      { f: 0.058, name: 'Harlem Meer', note: 'where every loop starts.', draw: () => [
+        ['M0 182 C70 176 150 186 230 180 S330 176 360 182', 1.8],
+        ['M215 182 V140 L255 112 L295 140 V182 Z M249 182 v-20 h12 v20', 1.6],
+        ['M228 150 h14 v14 h-14 Z M268 150 h14 v14 h-14 Z M222 138 L255 116 M232 138 L255 122 M244 138 L262 126', 1.1],
+        [tree(70, 120, 34) + ' ' + tree(132, 138, 22), 1.5],
+        [wave(10, 200, 205, 3) + ' ' + wave(150, 350, 222, 3), 1.2],
+        [wave(30, 260, 242, 2.5) + ' ' + wave(90, 330, 262, 2.5) + ' ' + wave(40, 180, 280, 2), 1],
+        ['M222 196 h12 M246 200 h18 M272 196 h14 M230 210 h20 M262 212 h12', 1],
+        [birds(150, 60), 1.2]
+      ] },
+      { f: 0.172, name: 'The Reservoir', note: 'best light at golden hour.', draw: () => {
+        let sky = '', win = '', x = 0;
+        while (x < 360) { const w = 16 + rnd() * 20, h = 28 + rnd() * 70; sky += `M${f1(x)} 120 V${f1(120 - h)} H${f1(Math.min(360, x + w))} V120 `; for (let yy = 120 - h + 8; yy < 114; yy += 9) win += `M${f1(x + 5)} ${f1(yy)} h${f1(Math.max(2, w - 10))} `; x += w; }
+        return [
+          [sky + 'M196 30 V48', 1.5], [win, 0.7],
+          ['M0 128 H360 ' + wave(0, 360, 134, 2), 1.4],
+          [hatch(0, 360, 148, 230, 8), 1],
+          ['M0 246 H360 M0 260 H360', 1.5],
+          [Array.from({ length: 16 }, (_, k) => `M${k * 24 + 6} 238 V290`).join(' '), 1.3],
+          [birds(250, 40), 1.2]
+        ];
+      } },
+      { f: 0.338, name: 'Bethesda', note: 'slow down, look up.', draw: () => [
+        ['M0 175 H360 M0 92 H360 M0 104 H360', 1.6],
+        [Array.from({ length: 45 }, (_, k) => `M${k * 8 + 4} 92 V104`).join(' '), 0.9],
+        [[30, 100, 170, 240, 310].map((x) => `M${x - 25} 175 V132 A25 25 0 0 1 ${x + 25} 132 V175`).join(' '), 1.5],
+        [[30, 100, 170, 240, 310].map((x) => `M${x - 14} 175 V140 M${x} 175 V136 M${x + 14} 175 V140`).join(' '), 0.7],
+        ['M85 255 C85 265 275 265 275 255 C275 245 85 245 85 255 Z M100 255 C100 262 260 262 260 255', 1.5],
+        ['M168 255 V215 M192 255 V215 M146 213 C146 220 214 220 214 213 C214 206 146 206 146 213 Z', 1.5],
+        [circ(180, 168, 5) + ' M180 174 C177 188 176 198 178 207 M180 174 C183 188 184 198 182 207 M180 180 C168 168 160 162 152 150 C160 158 168 168 179 184 M180 180 C192 168 200 162 208 150 C200 158 192 168 181 184 M180 178 L190 164', 1.3],
+        ['M150 214 C140 222 136 235 134 250 M210 214 C220 222 224 235 226 250 M160 215 C154 225 152 238 152 252 M200 215 C206 225 208 238 208 252', 1],
+        ['M10 285 H120 M240 285 H350 M40 275 H90 M270 275 H330', 0.9]
+      ] },
+      { f: 0.735, name: 'Bow Bridge', note: 'the halfway coffee.', draw: () => {
+        const bez = (t, y0, yc) => { const u = 1 - t; return [u * u * u * 20 + 3 * u * u * t * 110 + 3 * u * t * t * 250 + t * t * t * 340, u * u * u * y0 + 3 * u * u * t * yc + 3 * u * t * t * yc + t * t * t * y0]; };
+        let loops = ''; for (let k = 1; k < 20; k++) { const p0 = bez(k / 20, 160, 118), p1 = bez(k / 20, 146, 104); loops += circ((p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, 4.2) + ' '; }
+        let refl = ''; for (let k = 0; k < 18; k++) { const p = bez(k / 18 + 0.02, 200, 245); refl += `M${f1(p[0])} ${f1(p[1])} h${f1(6 + rnd() * 6)} `; }
+        return [
+          [tree(46, 92, 32) + ' ' + tree(316, 86, 36), 1.5],
+          ['M20 160 C110 118 250 118 340 160 M20 146 C110 104 250 104 340 146', 1.7],
+          ['M20 172 C110 132 250 132 340 172 M20 172 V140 M340 172 V140', 1.5],
+          [loops, 1],
+          ['M0 190 C80 186 280 186 360 190', 1.4],
+          [refl, 1],
+          [wave(20, 160, 255, 2.5) + ' ' + wave(200, 340, 268, 2.5) + ' ' + wave(80, 260, 284, 2), 1],
+          [birds(160, 50), 1.2]
+        ];
+      } },
+      { f: 0.885, name: 'The big hill', note: 'where the playlist matters most.', draw: () => {
+        let hh = ''; for (let k = 0; k < 26; k++) { const x = 8 + k * 13, y = x < 210 ? 240 - (x / 210) * 96 : 144 + ((x - 210) / 150) * 22; hh += `M${f1(x)} ${f1(y + 14)} l-9 12 `; }
+        return [
+          ['M150 150 C220 104 300 98 360 112', 1],
+          ['M0 240 C60 190 130 152 210 142 C280 134 330 150 360 168', 1.8],
+          [hh, 0.9],
+          [circ(292, 58, 20) + ' M292 26 v-10 M292 100 v-10 M252 58 h-10 M342 58 h-10 M265 31 l-7 -7 M319 31 l7 -7', 1.3],
+          [circ(104, 196, 13) + ' ' + circ(140, 184, 13) + ' M104 196 L118 180 L140 184 M118 180 L132 170 L140 184 M132 170 L130 162 M114 176 L126 160 L136 168 M126 160 L124 152', 1.5],
+          [circ(124, 144, 6), 1.3],
+          [tree(236, 118, 18) + ' ' + tree(330, 130, 14), 1.4],
+          ['M0 280 C100 262 250 266 360 244', 1.2]
+        ];
+      } }
+    ];
+    S.forEach((s) => { s.k = Math.round(s.f * N); s.paths = s.draw(); s.mile = (6.1 * s.f).toFixed(1); });
+    this.S = S;
+
+    this.pos = S[0].k + 0.5; this.v = 0.3; this.dir = 1; this.face = 1; this.wheel = 0;
+    this.pedal = false; this.goto = null; this.cur = 0; this.flip = 0; this.ink = 0;
+    this.tx = 16; this.ty = 0; this.mx = 720; this.my = 450; this.open = false; this.cv = 0; this.sh = 0; this.want = 0;
+    this.state = { tick: 0, bell: 0 };
+  }
+  componentDidMount() {
+    this.kd = (e) => { if (e.code === 'Space') { if (e.target === document.body) e.preventDefault(); this.audio(); this.pedal = true; } };
+    this.ku = (e) => { if (e.code === 'Space') this.pedal = false; };
+    try { window.addEventListener('keydown', this.kd); window.addEventListener('keyup', this.ku); } catch (e) {}
+    this.t = setInterval(() => this.step(), 40);
+  }
+  componentWillUnmount() { clearInterval(this.t); try { window.removeEventListener('keydown', this.kd); window.removeEventListener('keyup', this.ku); } catch (e) {} }
+  stopIndexAt(p) { let c = this.S.length - 1; this.S.forEach((s, i) => { if (s.k <= p) c = i; }); return c; }
+  step() {
+    this.cv += ((this.open ? -178 : 0) - this.cv) * 0.09; this.sh = 0;
+    const N = this.N, cruise = 0.3;
+    const tv = this.goto != null ? 3.2 : 0;
+    this.v += (tv - this.v) * (tv > this.v ? 0.05 : 0.025);
+    this.pos = ((this.pos + this.v * this.dir) % N + N) % N;
+    if (this.goto != null) { const d = this.dir > 0 ? (this.goto - this.pos + N) % N : (this.pos - this.goto + N) % N; if (d < this.v * 1.5 || d > N - 2) { this.pos = this.goto; this.goto = null; this.dir = 1; } }
+    const i0 = Math.floor(this.pos), a = this.pts[i0], b = this.pts[(i0 + 1) % N], dx = (b[0] - a[0]) * this.dir;
+    if (Math.abs(dx) > 0.4) this.face = dx > 0 ? 1 : -1;
+    this.wheel += this.v * 22 * this.dir;
+    if (this.want !== this.cur) { this.cur = this.want; this.flip = 0.001; this.ink = 0; this.swish(); }
+    if (this.flip > 0) { this.flip += 0.045; if (this.flip >= 1) this.flip = 0; }
+    if (this.flip === 0 || this.flip > 0.3) this.ink = Math.min(1, this.ink + 0.022);
+    const ttx = 16 - (this.my - 450) / 450 * 4, tty = (this.mx - 720) / 720 * 5;
+    this.tx += (ttx - this.tx) * 0.08; this.ty += (tty - this.ty) * 0.08;
+    this.setState({ tick: this.state.tick + 1, bell: Math.max(0, this.state.bell - 1) });
+  }
+  audio() { try { const C = window.AudioContext || window.webkitAudioContext; if (C && !this.ac) this.ac = new C(); } catch (e) {} return this.ac; }
+  swish() {
+    const ac = this.ac; if (!ac) return;
+    try {
+      const len = Math.floor(ac.sampleRate * 0.28), buf = ac.createBuffer(1, len, ac.sampleRate), d = buf.getChannelData(0);
+      for (let k = 0; k < len; k++) d[k] = (Math.random() * 2 - 1) * Math.sin(Math.PI * k / len);
+      const src = ac.createBufferSource(), bp = ac.createBiquadFilter(), g = ac.createGain();
+      src.buffer = buf; bp.type = 'bandpass'; bp.frequency.value = 2200; bp.Q.value = 0.7; g.gain.value = 0.06;
+      src.connect(bp); bp.connect(g); g.connect(ac.destination); src.start();
+    } catch (e) {}
+  }
+  ring() {
+    const ac = this.audio();
+    try { if (ac) [1, 2.76].forEach((m) => { const o = ac.createOscillator(), g = ac.createGain(); o.type = 'sine'; o.frequency.value = 1320 * m; g.gain.setValueAtTime(0.08 / m, ac.currentTime); g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + 1.2); o.connect(g); g.connect(ac.destination); o.start(); o.stop(ac.currentTime + 1.25); }); } catch (e) {}
+    this.setState({ bell: 18 });
+  }
+  go(delta) {
+    this.audio();
+    const n = this.S.length, t = (this.cur + delta + n) % n;
+    this.goto = this.S[t].k + 0.5; this.dir = delta > 0 ? 1 : -1;
+  }
+  renderVals() {
+    const N = this.N, pts = this.pts, p = this.pos, i0 = Math.floor(p), fr = p - i0, A = pts[i0], B = pts[(i0 + 1) % N];
+    const x = A[0] + (B[0] - A[0]) * fr, y = A[1] + (B[1] - A[1]) * fr;
+    const d = (arr) => arr.map((q, k) => (k ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+    const S = this.S, cur = S[this.cur];
+    let lead = '', dots = '';
+    S.forEach((s) => { const q = pts[s.k]; lead += `M${q[0].toFixed(1)} ${q[1].toFixed(1)} H205 `; dots += `M${(q[0] - 5).toFixed(1)} ${q[1].toFixed(1)} a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0 `; });
+    let spokes = ''; [-14, 14].forEach((cx) => { for (let k = 0; k < 3; k++) { const t = (this.wheel + k * 60) * Math.PI / 180; spokes += `M${(cx - Math.cos(t) * 10).toFixed(1)} ${(-4 - Math.sin(t) * 10).toFixed(1)} L${(cx + Math.cos(t) * 10).toFixed(1)} ${(-4 + Math.sin(t) * 10).toFixed(1)} `; } });
+    let time = '', dm = '12', dd = '01', dy = '26';
+    try { const now = new Date(); time = now.toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }); const parts = now.toLocaleDateString('en-US', { timeZone: 'America/New_York', month: '2-digit', day: '2-digit', year: '2-digit' }).split('/'); dm = parts[0]; dd = parts[1]; dy = parts[2]; } catch (e) {}
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const np = cur.paths.length, ink = this.ink;
+    const sketch = cur.paths.map((q, k) => { const local = Math.max(0, Math.min(1, ink * 1.6 - k / np * 0.6)); return { d: q[0], w: q[1], o: (1 - ease(local)).toFixed(3) }; });
+    const fl = this.flip, b = this.state.bell;
+    const mph = Math.round(6 + (this.v - 0.3) / 1.8 * 15);
+    return {
+      time, dm, dd, dy,
+      mapD: this.mapD, leadD: lead, dotD: dots,
+      loopD: d(pts) + ' Z', doneD: d(pts.slice(0, i0 + 1).concat([[x, y]])),
+      bx: x.toFixed(1), by: y.toFixed(1), face: this.face, spokes,
+      tilt: b ? (Math.sin(b * 1.4) * 14).toFixed(1) : (this.pedal ? (Math.sin(this.state.tick * 0.9) * 3).toFixed(1) : 0),
+      labels: S.map((s) => { const q = pts[s.k]; return { name: (s === cur ? '✦ ' : '') + s.name, y: (80 + (q[1] + 420) * 401 / 840 - 11).toFixed(0), o: 1, c: s === cur ? '#1A1A19' : '#9C9A94' }; }),
+      mph: Math.max(4, Math.min(26, mph)), miles: (6.1 * p / N).toFixed(1),
+      sketch, note: cur.note, noteO: ink.toFixed(2),
+      stopName: cur.name.toUpperCase(), stopTitle: cur.name, entryTime: ['6:41 AM', '6:52 AM', '7:03 AM', '7:20 AM', '7:31 AM'][this.cur] || '7:00 AM',
+      pBg: ['radial-gradient(120% 100% at 15% 0%, #E2EAF7, #7F9BD0)', 'radial-gradient(120% 100% at 15% 0%, #E6C3D7, #D194B7 55%, #864367)', 'radial-gradient(120% 100% at 15% 0%, #F0ECDE, #B4A78F)', 'radial-gradient(120% 100% at 15% 0%, #DCEBDD, #9CC4A3 55%, #5F9470)', '#C9D3E6'][this.cur], pHasImg: this.cur === 4, pSrc: 'assets/img/big-hill.jpg', stopMile: cur.mile,
+      flipDeg: (-ease(fl) * 180).toFixed(1), flipO: fl > 0 ? (fl > 0.8 ? ((1 - fl) / 0.2).toFixed(2) : 1) : 0,
+      tx: this.tx.toFixed(2), ty: this.ty.toFixed(2), cursor: !this.open ? 'pointer' : this.pedal ? 'grabbing' : 'grab',
+      shiftX: this.sh.toFixed(1), underL: this.cv > -60 ? 424 : 4, leftO: Math.min(1, Math.max(0, (-this.cv - 40) / 100)).toFixed(2),
+      coverDeg: this.cv.toFixed(1), coverFront: this.cv > -90, coverBack: this.cv <= -90, coverO: this.cv < -140 ? Math.max(0, (178 + this.cv) / 38).toFixed(2) : 1,
+      capText: this.open ? 'HOLD THE PAGES TO PEDAL · CLOSE IT ↺' : 'TOUCH THE NOTEBOOK TO OPEN',
+      press: () => { this.audio(); const n = this.S.length; if (!this.open) { this.open = true; this.swish(); return; } if (this.cur < n - 1) { this.want = this.cur + 1; this.goto = this.S[this.want].k + 0.5; this.dir = 1; } else { this.open = false; this.want = 0; this.goto = this.S[0].k + 0.5; this.dir = 1; this.swish(); } },
+      closeBook: () => { if (this.open) { this.open = false; this.pedal = false; this.swish(); } },
+      release: () => { this.pedal = false; },
+      move: (e) => { try { const r = e.currentTarget.getBoundingClientRect(), k = 1440 / (r.width || 1); this.mx = (e.clientX - r.left) * k; this.my = (e.clientY - r.top) * k; } catch (er) {} },
+      prev: () => this.go(-1), next: () => this.go(1),
+      ring: () => this.ring()
+    };
+  }
+}
+DCLite.mount(Component, '#app', '#tpl');
+</script>
+<script>
+  // Keyboard and screen-reader access for the notebook: Enter or Space turns the page.
+  (function () {
+    var nb = document.querySelector('#app [style*="width: 840px"]');
+    if (!nb) return;
+    nb.setAttribute('role', 'button');
+    nb.setAttribute('tabindex', '0');
+    nb.setAttribute('aria-label', 'Field notes notebook. Press to open it, press again to turn the page.');
+    nb.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      e.stopPropagation();
+      nb.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    });
+  })();
+</script>
+</body>
+</html>

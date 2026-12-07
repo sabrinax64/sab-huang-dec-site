@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Project Cleris — Sabrina Huang</title>
+<meta name="description" content="Designing a free scientific accelerator for 5,000+ student researchers.">
+<meta property="og:title" content="Project Cleris — Sabrina Huang">
+<meta property="og:description" content="Designing a free scientific accelerator for 5,000+ student researchers.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FCFCFA">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../css/site.css">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400&amp;family=EB+Garamond:ital@0;1&amp;family=IBM+Plex+Mono&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}a{color:inherit;text-decoration:none}
+.cap{font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:.08em}
+.wk{transition:opacity .5s}.wk:hover{opacity:.55}
+.fade{transition:opacity 1s cubic-bezier(.22,1,.36,1)}
+
+.k{font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:.08em;color:#9C9A94}
+.lead{margin:0;font-size:22px;font-weight:300;letter-spacing:-0.015em;line-height:1.3}
+.p{margin:0;font-family:"EB Garamond",serif;font-size:18px;line-height:1.55;color:#4F4D49}
+.fc{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;font-size:12px;color:#75736E}
+.fc span:last-child{font-family:"EB Garamond",serif;font-size:15px}
+.nm{font-family:"EB Garamond",serif;font-style:italic}
+.nb{all:unset;cursor:pointer;color:#75736E}.nb:hover{color:#1A1A19}
+.tb{all:unset;cursor:pointer;box-sizing:border-box}.wt:hover{color:#FFFFFF !important}
+@keyframes pg{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.g{font-family:'EB Garamond',serif;font-style:italic}
+.lk{color:#3434E5;transition:opacity .5s}.lk:hover{opacity:.6}
+.gl{font-size:11px}
+.lst{display:flex;flex-direction:column;gap:3px;font-family:'EB Garamond',serif;font-size:17px;color:#75736E}
+.lst .h{font-family:'Inter Tight',sans-serif;font-size:14px;color:#1A1A19;margin-bottom:4px}
+.lst i{font-family:'Inter Tight',sans-serif;font-style:normal;font-size:11px;color:#B0ADA6;margin-left:4px}
+
+</style>
+</head>
+<body class="case">
+<a class="skip" href="#main">Skip to content</a>
+<div id="app"></div>
+<template id="tpl">
+<div style="font-family: 'Inter Tight', sans-serif; font-size: 13px; line-height: 1.5; color: #1A1A19; background: #FCFCFA">
+<nav aria-label="Site" style="position: relative; z-index: 50; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) auto; gap: 12px; padding: 16px 24px; color: #1A1A19">
+<a href="../../">Sabrina Huang</a><a href="../../#work" style="opacity: .7">Work</a><a href="../../#top" style="opacity: .7">Play</a><a href="../../#information" style="opacity: .7">Information</a><span style="opacity: .7">NYC {{time}}</span>
+</nav>
+<div style="display: flex; align-items: stretch"><aside style="flex: 0 0 272px; position: relative; padding: 24px 0 0 24px; box-sizing: border-box"><div style="position: sticky; top: 24px; background: #3434E5; border-radius: 22px; padding: 26px 28px 30px; box-sizing: border-box; color: #FFFFFF; display: flex; flex-direction: column; gap: 40px">
+<a href="../../" style="color: rgba(255,255,255,.7); font-size: 13px">← Field notes</a>
+<div style="display: flex; flex-direction: column; gap: 18px">
+<span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 26px; line-height: 1.1">Project Cleris</span>
+<div style="display: flex; flex-direction: column; gap: 6px">
+<sc-for list="{{tabs}}" as="t" hint-placeholder-count="5"><button type="button" class="tb wt" onClick="{{go}}" data-i="{{t.i}}" style="display: flex; align-items: center; gap: 8px; width: 100%; color: {{t.wc}}; font-size: 15px; transition: color .35s"><span>{{t.name}}</span><span style="font-size: 10px; opacity: {{t.star}}; transition: opacity .35s">✦</span></button></sc-for>
+</div></div>
+</div></aside><main id="main" style="flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: 96px; padding: 40px 48px 0 24px"><header style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+<h1 style="margin: 0; font-size: 38px; font-weight: 300; letter-spacing: -0.025em; line-height: 1.18">Designing a free scientific accelerator for 5,000+ student researchers at <span class="nm" style="font-size: 43px">Project Cleris</span>. <span style="color: #3434E5; font-size: 22px; vertical-align: .3em">✦</span></h1>
+<p class="p" style="font-size: 19px; color: #6E6C67; max-width: 640px">Project Cleris is a student-run 501(c)(3) nonprofit that helps high schoolers break into scientific research — with a free course, a community hub, AP resources and a podcast. As the design and web lead, I rebuilt the website from the ground up, redesigned the research course, and made the brand's motion and resource graphics.</p>
+</header>
+
+<div style="max-width: 980px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; padding: 18px 0; border-top: 1px solid #E6E4DF; border-bottom: 1px solid #E6E4DF">
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #75736E">Disciplines</span><span>Web Design<br>Development<br>Brand, Motion</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #75736E">With</span><span>Cleris founding team<br>Student mentors<br>&amp; volunteers</span></div>
+<div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #75736E">Timeline</span><span>[8 months, 2025]</span></div>
+</div>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="height: 620px; border-radius: 18px; background: radial-gradient(70% 85% at 40% 30%, #C2C4F2 0%, #8A86DC 50%, #5A50B0 100%); display: flex; align-items: center; justify-content: center">
+<div style="width: 66%; border-radius: 12px; overflow: hidden; box-shadow: 0 40px 80px -40px rgba(40,20,90,.55)"><video src="../../assets/video/cleris-site.mp4" poster="../../assets/img/cleris-site-poster.jpg" autoplay muted loop playsinline style="display: block; width: 100%; aspect-ratio: 1926 / 1080; object-fit: cover; background: #FFFFFF"></video></div>
+</div>
+<figcaption class="fc"><span>Above</span><span>The new projectcleris.org, start to finish.</span></figcaption>
+</figure><div id="overview" class="sec" style="display: {{d0}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">01 · OVERVIEW</span></div>
+<section style="max-width: 980px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+<p class="lead">Getting into research as a high schooler is confusing, expensive and mostly about who you know. Cleris is trying to change that.</p>
+<div style="display: flex; flex-direction: column; gap: 16px"><p class="p">Most students who want to do research don't know where to start: how to pick a topic, how to email a professor, what a literature review even is. Paid programs fill the gap for the few who can afford them.</p><p class="p">Cleris gives all of it away. When I joined, the content was strong but the site made it hard to find — so my job was to make the whole thing feel as approachable as the mission.</p></div>
+</section>
+<div style="max-width: 980px; width: 100%; margin: 0 auto; box-sizing: border-box; display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: baseline; padding: 30px 34px; border-radius: 16px; background: #F6F5F2">
+<span class="k">FIELD NOTE <span style="color: #3434E5">✦</span></span>
+<span style="font-family: 'EB Garamond', serif; font-style: italic; font-size: 26px; line-height: 1.35">A calm, well-ordered page can lower the barrier to something intimidating.</span></div></div>
+<div id="site" class="sec" style="display: {{d1}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">02 · WEBSITE</span></div>
+<section style="display: flex; flex-direction: column; gap: 40px">
+<div style="max-width: 980px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px"><p class="lead">I redesigned and rebuilt the website around one question: where do I start?</p><div style="display: flex; flex-direction: column; gap: 16px"><p class="p">The old homepage listed everything at once. I reorganized it into a single path — a clear headline, one primary action ("Get the course"), then the offerings in order of how students actually use them.</p><p class="p">The wave dividers and soft lab illustrations came from wanting science to feel less like a textbook and more like somewhere you'd want to hang out.</p></div></div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="height: 600px; border-radius: 18px; background: #F2F1EE; display: flex; align-items: center; justify-content: center"><img src="../../assets/img/cleris-homepage.webp" alt="Project Cleris homepage" style="width: 82%"></div><figcaption class="fc"><span>Above</span><span>The homepage: one headline, one action, then everything else.</span></figcaption></figure>
+</section></div>
+<div id="course" class="sec" style="display: {{d2}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">03 · RESEARCH COURSE</span></div>
+<section style="display: flex; flex-direction: column; gap: 40px">
+<div style="max-width: 980px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px"><p class="lead">The Beginner Research Course became something students actually finish.</p><div style="display: flex; flex-direction: column; gap: 16px"><p class="p">The course is 16 self-paced videos, about three hours, taught by ISEF finalists. Before, it lived in a long list of links. I broke it into modules with a clear time cost on every lesson, so a nervous ninth grader knows a lesson is ten minutes, not a semester.</p><p class="p">The course page leads with the four things students ask first: how long, who teaches it, what it costs (nothing), and how many videos.</p></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px"><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="height: 440px; border-radius: 18px; background: #F2F1EE; display: flex; align-items: center; justify-content: center"><img src="../../assets/img/cleris-course-landing.webp" alt="Beginner Research Course page" style="width: 90%"></div><figcaption class="fc"><span>Course</span><span>The landing page answers the first four questions up front.</span></figcaption></figure><figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="height: 440px; border-radius: 18px; background: #F2F1EE; display: flex; align-items: center; justify-content: center"><img src="../../assets/img/cleris-course-modules.webp" alt="Course modules list" style="width: 90%"></div><figcaption class="fc"><span>Modules</span><span>Every lesson shows its length. Small promises are easier to keep.</span></figcaption></figure></div>
+</section></div>
+<div id="resources" class="sec" style="display: {{d3}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">04 · RESOURCES</span></div>
+<section style="display: flex; flex-direction: column; gap: 40px">
+<div style="max-width: 980px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px"><p class="lead">Free resources should look as good as the paid ones.</p><div style="display: flex; flex-direction: column; gap: 16px"><p class="p">I designed downloadable resources — like the cold email template for landing a research position — and a set of AP Chemistry cheat sheets, styled as clipboards on a lavender desk so they feel tangible and shareable.</p></div></div>
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 12px"><div style="height: 620px; border-radius: 18px; overflow: hidden"><img src="../../assets/img/cleris-ap-chem-sheets.jpg" alt="AP Chemistry cheat sheets on clipboards" style="width: 100%; height: 100%; object-fit: cover"></div><figcaption class="fc"><span>Above</span><span>AP Chemistry cheat sheets, Units 1 through 5.</span></figcaption></figure>
+<figure style="margin: 0 auto; max-width: 980px; width: 100%; display: flex; flex-direction: column; gap: 12px"><div style="height: 460px; border-radius: 18px; background: #F2F1EE; display: flex; align-items: center; justify-content: center"><img src="../../assets/img/cleris-cold-email-template.webp" alt="Cold email research template page" style="width: 86%"></div><figcaption class="fc"><span>Template</span><span>A free cold email template for high schoolers reaching out to labs.</span></figcaption></figure>
+</section></div>
+<div id="motion" class="sec" style="display: {{d4}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">05 · MOTION</span></div>
+<section style="max-width: 980px; width: 100%; margin: 0 auto; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px">
+<p class="lead">A little motion goes a long way for a nonprofit with no ad budget.</p>
+<p class="p">I cut a short scroll-through of the new site for launch posts and outreach to partner schools. It became the default way the team introduces Cleris — one link, eleven seconds, no explaining needed.</p>
+</section></div>
+<div id="process" class="sec" style="display: {{d5}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">06 · PROCESS</span></div>
+<section style="max-width: 980px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 16px">
+<p class="lead">I went through a lot of versions before landing on the final site.</p>
+<p class="p" style="max-width: 640px">Volunteers, mentors and a few very honest students weighed in along the way. Here are some of the pages as they evolved:</p>
+<div style="height: 520px; border-radius: 18px; background: #F2F1EE; display: flex; align-items: center; justify-content: center"><img src="{{slide.src}}" alt="{{slide.alt}}" style="max-width: 86%; max-height: 88%"></div>
+<div style="display: flex; justify-content: space-between; align-items: center"><span style="color: #75736E">{{slide.alt}}</span><div style="display: flex; gap: 16px; align-items: center"><button type="button" class="nb" onClick="{{prev}}">Prev</button><span style="color: #C9C6BF">/</span><button type="button" class="nb" onClick="{{next}}">Next</button><span style="color: #75736E">{{n}} of {{total}}</span></div></div>
+</section></div>
+<div id="conclusion" class="sec" style="display: {{d6}}; flex-direction: column; gap: 22px"><div style="max-width: 980px; width: 100%; margin: 0 auto"><span class="k">07 · CONCLUSION</span></div>
+<section style="max-width: 980px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px"><p class="lead">Cleris now reaches thousands of students who would have had no idea where to start.</p><p class="p">This was the first project where I owned design and the code that shipped it. It taught me how much a calm, well-ordered page can lower the barrier to something intimidating. A few things I learned:</p></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #E6E4DF; padding-top: 20px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span>Design for the nervous user.</span><span class="p" style="font-size: 16px">If a fifteen-year-old can find the next step in five seconds, everyone can.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span>Constraints are a brief.</span><span class="p" style="font-size: 16px">No budget meant free tools, reusable components and illustrations that could do a lot of work.</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span>Ship with volunteers.</span><span class="p" style="font-size: 16px">Clear handoff notes mattered more than polish when everyone has school tomorrow.</span></div>
+</div>
+<p class="p">Thanks for reading!</p>
+</section></div><div style="max-width: 980px; width: 100%; margin: 0 auto"><footer style="display: flex; justify-content: space-between; align-items: flex-end; padding-top: 24px; border-top: 1px solid #E6E4DF">
+<a href="../../" style="color: #75736E">← Field notes</a>
+<a href="../../work/sensair/" style="display: flex; flex-direction: column; align-items: flex-end"><span style="color: #75736E">Next project</span><span><span class="nm" style="font-size: 15px">Sensair</span>—An air-quality monitor that fixes the air. <span style="color: #3434E5">✦</span></span></a>
+</footer></div></main></div>
+<div style="padding: 120px 24px 24px"><div style="height: 1px; background: #E6E4DF"></div>
+<div style="position: relative; margin-top: 60px; display: grid; grid-template-columns: 340px 1fr 1fr 220px; column-gap: 40px; font-size: 15px; line-height: 1.5; color: #1A1A19">
+<span class="g" id="information" style="color: #9C9A94; font-size: 16px">Information</span>
+<div class="lst">
+<span class="h">Experience</span>
+<span>Warner Music, Contract Designer <i>25</i></span>
+<span>[Company], [Role] <i>24–25</i></span>
+<span>[Company], [Role] <i>24</i></span>
+<span>[Company], [Role] <i>23</i></span>
+<span>[School], [Degree] <i>[year]</i></span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 28px">
+<div class="lst">
+<span class="h">Selected work</span>
+<span>Cleris <i>product</i></span>
+<span>Sensair <i>hardware + app</i></span>
+<span>ASL Sign Detector <i>computer vision</i></span>
+<span>Warner Music <i>protected</i></span>
+</div>
+<div class="lst">
+<span class="h">Elsewhere</span>
+<span>Central Park <i>6.1 mi loops</i></span>
+<span>Cantonese <i>in progress</i></span>
+</div>
+</div>
+
+<div style="display: flex; flex-direction: column; gap: 2px">
+<a class="lk" href="#">Email <span class="gl">✦</span></a>
+<a class="lk" href="#">Resume <span class="gl">↗</span></a>
+<a class="lk" href="#">LinkedIn <span class="gl">↗</span></a>
+<a class="lk" href="#">GitHub <span class="gl">↗</span></a>
+</div>
+</div>
+<div style="display: flex; justify-content: space-between; margin-top: 120px; font-size: 13px; color: #9C9A94"><span>© 2026 Sabrina Huang</span><span>New York, NY · {{time}}</span></div></div>
+</div>
+</template>
+<script src="../../js/dc-lite.js"></script>
+
+<script>
+class Component extends DCLogic {
+  constructor(p) { super(p); this.state = { i: 0, a: 0, prog: 0 }; this.ids = ['overview', 'site', 'course', 'resources', 'motion', 'process', 'conclusion']; }
+  componentDidMount() {
+    this.tt = setInterval(() => this.setState({ t: Date.now() }), 30000);
+    this.sc = () => { try { let a = 0; this.ids.forEach((id, i) => { const el = document.getElementById(id); if (el && el.getBoundingClientRect().top < window.innerHeight * 0.4) a = i; }); const d = document.documentElement, pr = d.scrollTop / Math.max(1, d.scrollHeight - window.innerHeight); if ('scroll' !== 'pages' && (a !== this.state.a || Math.abs(pr - this.state.prog) > 0.004)) this.setState({ a, prog: pr }); } catch (e) {} };
+    try { window.addEventListener('scroll', this.sc, { passive: true }); } catch (e) {}
+  }
+  componentWillUnmount() { clearInterval(this.tt); try { window.removeEventListener('scroll', this.sc); } catch (e) {} }
+
+  three() { return import('https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js'); }
+  canvasEl(id, cb, n) { const el = document.getElementById(id); if (el) cb(el); else if ((n || 0) < 60) this.to = setTimeout(() => this.canvasEl(id, cb, (n || 0) + 1), 100); }
+  env(T, r) {
+    const pm = new T.PMREMGenerator(r), s = new T.Scene();
+    s.add(new T.Mesh(new T.BoxGeometry(12, 12, 12), new T.MeshBasicMaterial({ color: 0x9a9ca6, side: T.BackSide })));
+    const P = (rgb, k, x, y, z, w, h) => { const m = new T.Mesh(new T.PlaneGeometry(w, h), new T.MeshBasicMaterial({ color: new T.Color(rgb[0] * k, rgb[1] * k, rgb[2] * k), side: T.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); s.add(m); };
+    P([1, 1, 1], 8, 0, 5.5, 0, 6, 6); P([1, .5, .78], 6, -5.5, 1, 1, 3, 6); P([.45, .55, 1], 6, 5.5, 1, -1, 3, 6); P([1, .88, .45], 4, 0, 0, 5.5, 5, 2.5); P([.5, 1, .78], 4, 0, -1, -5.5, 5, 2.5); P([.7, .6, 1], 3, -3, -4, 3, 4, 2);
+    try { const c = document.createElement('canvas'); c.width = 256; c.height = 256; const g = c.getContext('2d'), gr = g.createLinearGradient(0, 0, 256, 256); gr.addColorStop(0, '#ffc6e4'); gr.addColorStop(0.35, '#d6c8ff'); gr.addColorStop(0.65, '#b9d4ff'); gr.addColorStop(1, '#c4f5e2'); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; const m = new T.MeshBasicMaterial({ map: t, side: T.DoubleSide }); m.color.setScalar(2.2); const pl = new T.Mesh(new T.PlaneGeometry(11, 11), m); pl.position.set(0, 0, 5.8); pl.lookAt(0, 0, 0); s.add(pl); } catch (e) {}
+    const tex = pm.fromScene(s, 0.035).texture; pm.dispose(); return tex;
+  }
+  starShape(T, sc) {
+    const s = new T.Shape(), f = (x, y) => [(x - 12) * sc, -(y - 12) * sc];
+    s.moveTo(...f(12, 0)); s.bezierCurveTo(...f(13, 8), ...f(16, 11), ...f(24, 12)); s.bezierCurveTo(...f(16, 13), ...f(13, 16), ...f(12, 24)); s.bezierCurveTo(...f(11, 16), ...f(8, 13), ...f(0, 12)); s.bezierCurveTo(...f(8, 11), ...f(11, 8), ...f(12, 0));
+    return s;
+  }
+
+  puffy(T, shape, h) {
+    const pts = shape.getPoints(160).map((p) => [Math.atan2(p.y, p.x), Math.hypot(p.x, p.y)]).sort((a, b) => a[0] - b[0]);
+    const R = (a) => { let i = 0; while (i < pts.length - 1 && pts[i + 1][0] < a) i++; const p0 = pts[i], p1 = pts[(i + 1) % pts.length]; let a1 = p1[0]; if (a1 < p0[0]) a1 += Math.PI * 2; const f = (a1 - p0[0]) > 1e-6 ? (a - p0[0]) / (a1 - p0[0]) : 0; return p0[1] + (p1[1] - p0[1]) * Math.max(0, Math.min(1, f)); };
+    const NA = 256, NR = 36, pos = [], idx = [];
+    [1, -1].forEach((side, si) => {
+      const base = si * (NA + 1) * (NR + 1);
+      for (let i = 0; i <= NA; i++) { const a = -Math.PI + 2 * Math.PI * i / NA, rr = R(a); for (let j = 0; j <= NR; j++) { const t = Math.sin((j / NR) * Math.PI / 2), r = rr * t; pos.push(Math.cos(a) * r, Math.sin(a) * r, side * h * Math.sqrt(Math.max(0, 1 - t * t))); } }
+      for (let i = 0; i < NA; i++) for (let j = 0; j < NR; j++) { const a0 = base + i * (NR + 1) + j, b0 = base + (i + 1) * (NR + 1) + j; if (side > 0) idx.push(a0, b0, a0 + 1, b0, b0 + 1, a0 + 1); else idx.push(a0, a0 + 1, b0, b0, a0 + 1, b0 + 1); }
+    });
+    const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(pos, 3)); g.setIndex(idx); g.computeVertexNormals(); return g;
+  }
+  _cwu() { this.dead = true; clearTimeout(this.to); cancelAnimationFrame(this.raf); clearInterval(this.t); try { this.r && this.r.dispose(); } catch (e) {} try { window.removeEventListener('keydown', this.kd); window.removeEventListener('keyup', this.ku); } catch (e) {} }
+  nyTime() { try { return new Date().toLocaleTimeString('en-US', { timeZone: 'America/New_York', hour: 'numeric', minute: '2-digit' }); } catch (e) { return ''; } }
+
+  renderVals() {
+    const S = [
+      ['../../assets/img/cleris-homepage.webp', 'Homepage, final.'],
+      ['../../assets/img/cleris-course-landing.webp', 'Course landing, with the four answers up front.'],
+      ['../../assets/img/cleris-course-modules.webp', 'Module list with lesson lengths.'],
+      ['../../assets/img/cleris-cold-email-template.webp', 'Resource download page.']
+    ];
+    const i = this.state.i, N = S.length, a = this.state.a, NM = ['Overview', 'Website', 'Research course', 'Resources', 'Motion', 'Process', 'Conclusion'], C = ['#A9BCE2', '#EBC3D3', '#CFE0CC', '#E8DFD0', '#C2C4F2', '#F0D8A8', '#1A1A19'], NS = NM.length;
+    const v = { time: this.nyTime(), slide: { src: S[i][0], alt: S[i][1] }, n: i + 1, total: N, prev: () => this.setState({ i: (i + N - 1) % N }), next: () => this.setState({ i: (i + 1) % N }) };
+    const go = (k) => { this.setState({ a: k }); if ('scroll' !== 'pages') { try { const el = document.getElementById(this.ids[k]); el && el.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} } };
+    v.go = (e) => go(+e.currentTarget.getAttribute('data-i'));
+    v.pgPrev = () => go(Math.max(0, a - 1)); v.pgNext = () => go(Math.min(NS - 1, a + 1));
+    v.cur = a + 1; v.nsec = NS; v.curName = NM[a]; v.nextName = a < NS - 1 ? NM[a + 1] : 'Back to the start'; v.prevO = a > 0 ? 1 : 0.3;
+    v.prog = ('scroll' === 'pages' ? (a + 1) / NS * 100 : Math.max(this.state.prog * 100, (a + 1) / NS * 100 * (this.state.prog ? 0 : 1) + 0)).toFixed(1);
+    v.progH = (a / Math.max(1, NS - 1) * 100).toFixed(1);
+    for (let k = 0; k < NS; k++) v['d' + k] = 'scroll' === 'pages' ? (k === a ? 'flex' : 'none') : 'flex';
+    v.tabs = NM.map((nm, k) => { const on = k === a; return {
+      i: k, name: nm, num: String(k + 1).padStart(2, '0'), col: C[k], ink: k === NS - 1 ? '#FFFFFF' : '#1A1A19',
+      x: on ? -16 : 0, w: on ? 70 : 54, sh: on ? '0 10px 24px -12px rgba(26,26,25,.35)' : 'none',
+      c: on ? '#1A1A19' : '#9C9A94', wc: on ? '#FFFFFF' : 'rgba(255,255,255,.6)', star: on ? 1 : 0, ul: on ? 1 : 0,
+      bg: on ? '#F6F5F2' : '#FCFCFA', lift: on ? -6 : 0, bd: on ? 'transparent' : '#E6E4DF', dot: C[k]
+    }; });
+    return v;
+  }
+}
+DCLite.mount(Component, '#app', '#tpl');
+</script>
+</body>
+</html>
